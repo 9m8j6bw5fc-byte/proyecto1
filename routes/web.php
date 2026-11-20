@@ -8,6 +8,7 @@ use App\Http\Controllers\ProductoExternoController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\PedidoController;
 use App\Http\Controllers\RegistroController;
+use App\Http\Controllers\GoogleController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,7 +21,6 @@ Route::post('/carrito/agregar/{producto}', [CarritoController::class, 'agregar']
 Route::patch('/carrito/{producto}', [CarritoController::class, 'actualizar'])->name('carrito.actualizar');
 Route::delete('/carrito/{producto}', [CarritoController::class, 'eliminar'])->name('carrito.eliminar');
 Route::delete('/carrito', [CarritoController::class, 'vaciar'])->name('carrito.vaciar');
-Route::post('/pedidos', [PedidoController::class, 'store'])->name('pedidos.store');
 
 Route::get('/registro', [RegistroController::class, 'showRegistro'])->name('registro');
 Route::post('/registro', [RegistroController::class, 'registro'])->name('registro.submit');
@@ -28,6 +28,9 @@ Route::post('/registro', [RegistroController::class, 'registro'])->name('registr
 Route::get('/iniciar-sesion', [RegistroController::class, 'showLogin'])->name('login');
 Route::post('/iniciar-sesion', [RegistroController::class, 'login'])->name('login.submit');
 Route::post('/logout', [RegistroController::class, 'logout'])->name('logout');
+
+Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 
 Route::resource('productos', ProductoController::class);
 
@@ -42,12 +45,6 @@ Route::get('/ubicaciones', [UbicacionController::class, 'index'])->name('ubicaci
 Route::get('/productos/{producto}/conversion', [ProductoExternoController::class, 'convertir'])->name('productos.conversion');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito.index');
-    Route::post('/carrito/agregar/{producto}', [CarritoController::class, 'agregar'])->name('carrito.agregar');
-    Route::patch('/carrito/{producto}', [CarritoController::class, 'actualizar'])->name('carrito.actualizar');
-    Route::delete('/carrito/{producto}', [CarritoController::class, 'eliminar'])->name('carrito.eliminar');
-    Route::delete('/carrito', [CarritoController::class, 'vaciar'])->name('carrito.vaciar');
-
     Route::post('/pedidos', [PedidoController::class, 'store'])->name('pedidos.store');
 });
 

@@ -17,18 +17,15 @@
                 <a href="{{ route('carrito.index') }}">🛒 Carrito</a>
 
                 @auth
-                             <div style="position: absolute; top: 16px; left: 24px;">
-                        <span>Hola, {{ auth()->user()->name }}</span>
-                    </div>
-
-                    <form action="{{ route('logout') }}" method="POST" style="position: absolute; top: 16px; right: 24px;">
+                    <span style="padding: 12px 20px; color: white;">Hola, {{ auth()->user()->name }}</span>
+                    <form action="{{ route('logout') }}" method="POST" style="display: inline;">
                         @csrf
-                        <button type="submit">Cerrar sesión</button>
+                        <button type="submit" style="background: none; border: none; color: white; cursor: pointer; padding: 12px 20px; font: inherit;">Cerrar sesión</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" style="position: absolute; top: 16px; left: 24px;">Iniciar sesión</a>
+                    <a href="{{ route('login') }}">Iniciar sesión</a>
+                    <a href="{{ route('registro') }}">Registrarse</a>
                 @endauth
-                
             </nav>
         </div>
     </header>

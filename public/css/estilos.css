@@ -41,3 +41,32 @@ input, textarea, select { max-width: 100%; padding: 10px; border: 1px solid #c4c
 .acciones-catalogo { display: flex; justify-content: flex-end; margin-bottom: 20px; }
 .producto-stock { color: var(--secundario); font-size: 14px; margin: 0 0 16px; }
 .mensaje-exito { background: #e4f5ec; color: #185b39; border: 1px solid #adddc1; border-radius: 6px; padding: 14px 18px; }
+
+form button[type="submit"],
+a.boton {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 1rem auto 0;
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+form button[type="submit"] {
+    background: #2d6cdf;
+    color: #fff;
+}
+
+a.boton {
+    background: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+}
+.producto-contenido form,
+.producto-contenido .boton { margin-top: 10px; }
+.acciones-catalogo .boton { margin-top: 0; }

@@ -27,5 +27,7 @@
 
             <button type="submit">Iniciar sesión</button>
         </form>
+
+        <a href="{{ route('google.redirect') }}" class="boton">Continuar con Google</a>
     </section>
 @endsection

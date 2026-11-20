@@ -42,7 +42,7 @@ class RegistroController extends Controller
         if (auth()->attempt($credenciales)) {
             $request->session()->regenerate();
 
-            return redirect()->route('inicio');
+            return redirect()->intended(route('carrito.index'));
         }
 
         return back()->withErrors([
